@@ -1,7 +1,5 @@
 # Cyclone is a Java framework for distributed load testing.
 
-Work in progress
-
 ## What can I do with it?
 
 You can performance test literally everything without using GUI at all. As a developer you are fully in control

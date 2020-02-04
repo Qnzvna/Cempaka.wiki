@@ -1,0 +1,96 @@
+openapi: 3.0.0
+info:
+  title: "Cyclone Cempaka API"
+  version: 1.0.0
+tags:
+  - name: cluster
+  - name: parcels
+paths:
+  /cluster/status:
+    get:
+      tags:
+        - cluster
+      responses:
+        "200":
+          description: Retrieves cluster status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClusterStatus'
+  /cluster/{node}/capacity:
+    parameters:
+      - name: node
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - cluster
+      responses:
+        "200":
+          description: Returns node capacity
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NodeCapacity'
+  /parcels:
+    post:
+      tags:
+        - parcels
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ParcelUpload'
+      responses:
+        "200":
+          description: Uploads a parcel
+          content:
+            application/json:
+              schema:
+                type: string
+                format: uuid
+  /parcels/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    delete:
+      tags:
+        - parcels
+      responses:
+        "200":
+          description: Deletes parcel
+
+components:
+  schemas:
+    ClusterStatus:
+      type: object
+      description: Cluster status
+      additionalProperties:
+        type: boolean
+        description: State of the node
+    NodeCapacity:
+      type: object
+      description: Node capacity
+      properties:
+        idleWorkers:
+          type: integer
+          description: Number of idle workers
+        runningTests:
+          type: integer
+          description: Number of currently running tests on node
+    ParcelUpload:
+      type: object
+      properties:
+        location:
+          type: string
+          format: uri
+          description: Parcel url to download
