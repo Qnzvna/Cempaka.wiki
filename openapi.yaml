@@ -5,6 +5,7 @@ info:
 tags:
   - name: cluster
   - name: parcels
+  - name: tests
 paths:
   /cluster/status:
     get:
@@ -68,6 +69,50 @@ paths:
       responses:
         "200":
           description: Deletes parcel
+  /tests:
+    get:
+      tags:
+        - tests
+      responses:
+        "200":
+          description: Returns all tests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Test'
+  /tests/start:
+    post:
+      tags:
+        - tests
+      responses:
+        "200":
+          description: Start test
+          content:
+            application/json:
+              schema:
+                type: string
+                format: uuid
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestExecutionProperties'
+  /tests/{id}/stop:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    post:
+      tags:
+        - tests
+      responses:
+        "200":
+          description: Tests stopped
 
 components:
   schemas:
@@ -94,3 +139,46 @@ components:
           type: string
           format: uri
           description: Parcel url to download
+    Test:
+      type: object
+      properties:
+        parcelId:
+          type: string
+          format: uuid
+        name:
+          type: string
+        parameters:
+          type: array
+          items:
+            $ref: '#/components/schemas/TestParameter'
+    TestParameter:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+        defaultValue:
+          type: string
+    TestExecutionProperties:
+      type: object
+      properties:
+        parcelId:
+          type: string
+          format: uuid
+        testName:
+          type: string
+        loopCount:
+          type: integer
+        threadsNumber:
+          type: integer
+        parameters:
+          type: object
+          additionalProperties:
+            type: string
+        nodes:
+          type: array
+          items:
+            type: string
+        jvmOptions:
+          type: string
