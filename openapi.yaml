@@ -11,11 +11,12 @@ tags:
 paths:
   /cluster/status:
     get:
+      description: Describes cluster status
       tags:
         - cluster
       responses:
         "200":
-          description: Retrieves cluster status
+          description: Cluster status returned
           content:
             application/json:
               schema:
@@ -28,17 +29,19 @@ paths:
         schema:
           type: string
     get:
+      description: Describes current node capacity
       tags:
         - cluster
       responses:
         "200":
-          description: Returns node capacity
+          description: Node capacity returned
           content:
             application/json:
               schema:
                 $ref: '#/components/schemas/NodeCapacity'
   /parcels:
     post:
+      description: Uploads parcel
       tags:
         - parcels
       requestBody:
@@ -51,7 +54,7 @@ paths:
               $ref: '#/components/schemas/ParcelUpload'
       responses:
         "200":
-          description: Uploads a parcel
+          description: Parcel uploaded
           content:
             application/json:
               schema:
@@ -66,18 +69,20 @@ paths:
           type: string
           format: uuid
     delete:
+      description: Deletes parcel
       tags:
         - parcels
       responses:
         "200":
-          description: Deletes parcel
+          description: Parcel deleted
   /tests:
     get:
+      description: Describes tests
       tags:
         - tests
       responses:
         "200":
-          description: Returns all tests
+          description: All tests returned
           content:
             application/json:
               schema:
@@ -86,11 +91,12 @@ paths:
                   $ref: '#/components/schemas/Test'
   /tests/start:
     post:
+      description: Starts test
       tags:
         - tests
       responses:
         "200":
-          description: Start test
+          description: Test started
           content:
             application/json:
               schema:
@@ -110,11 +116,12 @@ paths:
           type: string
           format: uuid
     post:
+      description: Stops test
       tags:
         - tests
       responses:
         "200":
-          description: Tests stopped
+          description: Test stopped
   /tests/executions/{id}/metrics:
     parameters:
       - name: id
@@ -124,11 +131,12 @@ paths:
           type: string
           format: uuid
     get:
+      description: Describes test execution metrics
       tags:
         - metrics
       responses:
         "200":
-          description: Get metrics for test execution
+          description: Metrics returned
           content:
             application/json:
               schema:
@@ -149,11 +157,12 @@ paths:
         schema:
           type: string
     get:
+      description: Describes test execution metrics under name
       tags:
         - metrics
       responses:
         "200":
-          description: Get metric for test execution
+          description: Metrics returned
           content:
             application/json:
               schema:
@@ -173,15 +182,16 @@ paths:
           type: integer
           default: 0
     get:
+      description: Describes test executions
       tags:
         - executions
       responses:
         "200":
-          description: Get test executions page
+          description: Test executions page returned
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TestExecutionPage'
+                $ref: '#/components/schemas/TestExecutionsPage'
   /test/executions/search:
     parameters:
       - name: limit
@@ -207,15 +217,16 @@ paths:
           items:
             type: string
     get:
+      description: Searches test executions
       tags:
         - executions
       responses:
         "200":
-          description: Get test executions page filtered by states and names
+          description: Test executions page returned
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/TestExecutionPage'
+                $ref: '#/components/schemas/TestExecutionsPage'
   /test/executions/{id}:
     parameters:
       - name: id
@@ -224,29 +235,32 @@ paths:
         schema:
           type: string
           format: uuid
-      get:
-        tags:
-          - executions
-        responses:
-          "200":
-            description: Get test execution
-            content:
-              application/json:
-                schema:
-                  $ref: '#/components/schemas/TestExecution'
-      delete:
-        tags:
-          - executions
-        responses:
-          "204":
-            description: Removes test execution
-  /test/executions/keys:
     get:
+      description: Describes test execution
       tags:
         - executions
       responses:
         "200":
-          description: Get test executions keys
+          description: Test execution returned
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestExecution'
+    delete:
+      description: Deletes test execution
+      tags:
+        - executions
+      responses:
+        "204":
+          description: Test execution deleted
+  /test/executions/keys:
+    get:
+      description: Describes test execution keys
+      tags:
+        - executions
+      responses:
+        "200":
+          description: Test execution keys returned
           content:
             application/json:
               schema:
