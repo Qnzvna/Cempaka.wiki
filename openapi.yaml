@@ -6,6 +6,8 @@ tags:
   - name: cluster
   - name: parcels
   - name: tests
+  - name: metrics
+  - name: executions
 paths:
   /cluster/status:
     get:
@@ -113,6 +115,145 @@ paths:
       responses:
         "200":
           description: Tests stopped
+  /tests/executions/{id}/metrics:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+    get:
+      tags:
+        - metrics
+      responses:
+        "200":
+          description: Get metrics for test execution
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MetricDataPoint'
+  /tests/executions/{id}/metrics/{name}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      - name: name
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      tags:
+        - metrics
+      responses:
+        "200":
+          description: Get metric for test execution
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/MetricDataPoint'
+  /test/executions:
+    parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+    get:
+      tags:
+        - executions
+      responses:
+        "200":
+          description: Get test executions page
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestExecutionPage'
+  /test/executions/search:
+    parameters:
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          default: 50
+      - name: offset
+        in: query
+        schema:
+          type: integer
+          default: 0
+      - name: state
+        in: query
+        schema:
+          type: array
+          items:
+            type: string
+      - name: name
+        in: query
+        schema:
+          type: array
+          items:
+            type: string
+    get:
+      tags:
+        - executions
+      responses:
+        "200":
+          description: Get test executions page filtered by states and names
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TestExecutionPage'
+  /test/executions/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+      get:
+        tags:
+          - executions
+        responses:
+          "200":
+            description: Get test execution
+            content:
+              application/json:
+                schema:
+                  $ref: '#/components/schemas/TestExecution'
+      delete:
+        tags:
+          - executions
+        responses:
+          "204":
+            description: Removes test execution
+  /test/executions/keys:
+    get:
+      tags:
+        - executions
+      responses:
+        "200":
+          description: Get test executions keys
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+                  format: uuid
 
 components:
   schemas:
@@ -182,3 +323,34 @@ components:
             type: string
         jvmOptions:
           type: string
+    MetricDataPoint:
+      type: object
+      properties:
+        timestamp:
+          type: integer
+        name:
+          type: string
+        value:
+          type: number
+    TestExecution:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        node:
+          type: string
+        state:
+          type: string
+        properties:
+          type: object
+          $ref: '#/components/schemas/TestExecutionProperties'
+    TestExecutionsPage:
+      type: object
+      properties:
+        testExecutions:
+          type: array
+          items:
+            $ref: '#/components/schemas/TestExecution'
+        hasNext:
+          type: boolean
