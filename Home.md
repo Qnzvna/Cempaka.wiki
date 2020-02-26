@@ -14,5 +14,5 @@ installed on multiple nodes.
 * [Starting tests](https://github.com/Qnzvna/Cempaka/wiki/StartingTests)
 
 ## API Documentation
-* [OpenAPI](https://github.com/Qnzvna/Cempaka/wiki/openapi.yml)
-* [Redoc OpenAPI](https://github.com/Qnzvna/Cempaka/wiki/redoc-static.html)
+* [OpenAPI](https://qnzvna.github.io/Cempaka/openapi.yml)
+* [Redoc OpenAPI](https://qnzvna.github.io/Cempaka/redoc-static.html)
