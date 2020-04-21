@@ -8,7 +8,7 @@ To start developing tests with maven create a project and add `cyclone-cli` as a
 <dependency>
     <groupId>org.cempaka.cyclone</groupId>
     <artifactId>cyclone-cli</artifactId>
-    <version>0.2</version>
+    <version>0.3</version>
 </dependency>
 ```
 
@@ -50,8 +50,9 @@ public class HttpClientTest
     @Thunderbolt
     public void get() throws IOException
     {
-        final int statusCode = httpClient.execute(new HttpGet("http://google.pl")).getStatusLine().getStatusCode();
-        System.out.println("Response code: " + statusCode);
+        try (final CloseableHttpResponse response = httpClient.execute(new HttpGet("http://google.pl"))) {
+            final int statusCode = response.getStatusLine().getStatusCode();
+        }
     }
 }
 ```
@@ -131,10 +132,11 @@ public class HttpClientTest
     private HttpClient httpClient = HttpClients.createDefault();
 
     @Thunderbolt
-    public void getGoogle() throws IOException
+    public void get() throws IOException
     {
-        final int statusCode = httpClient.execute(new HttpGet("http://" + hostname)).getStatusLine().getStatusCode();
-        System.out.println("Response code: " + statusCode);
+        try (final CloseableHttpResponse response = httpClient.execute(new HttpGet("http://" + hostname))) {
+            final int statusCode = response.getStatusLine().getStatusCode();
+        }
     }
 }
 ```
@@ -172,8 +174,9 @@ from the http client.
 @SuppressThrowables(SocketTimeoutException.class)
 public void get() throws IOException
 {
-    final int statusCode = httpClient.execute(new HttpGet("http://" + hostname)).getStatusLine().getStatusCode();
-    System.out.println("Response code: " + statusCode);
+    try (final CloseableHttpResponse response = httpClient.execute(new HttpGet("http://" + hostname))) {
+        final int statusCode = response.getStatusLine().getStatusCode();
+    }
 }
 ```
 
@@ -184,12 +187,13 @@ the executions additional sleeps will be added to prevent overloading the system
 maximum limit of requests per second that will be executed.
 
 ```java
+@Throttle(1)
 @Thunderbolt
 @SuppressThrowables(SocketTimeoutException.class)
-@Throttle(1)
 public void get() throws IOException
 {
-    final int statusCode = httpClient.execute(new HttpGet("http://" + hostname)).getStatusLine().getStatusCode();
-    System.out.println("Response code: " + statusCode);
+    try (final CloseableHttpResponse response = httpClient.execute(new HttpGet("http://" + hostname))) {
+        final int statusCode = response.getStatusLine().getStatusCode();
+    }
 }
 ```

@@ -14,13 +14,13 @@ this you need to have maven and java 8 configured. Clone the repository and chec
 One line to build them all.
 
 ```bash
-git clone https://github.com/Qnzvna/Cempaka.git && git checkout 0.2 && mvn clean package
+git clone https://github.com/Qnzvna/Cempaka.git && git checkout 0.3 && mvn clean package
 ```
 
 To start the deamon run the uber jar produced in `target/` directory.
 
 ```bash
-java -jar target/cyclone-examples-0.2.jar server conf/memory.yml
+java -jar target/cyclone-examples-0.3.jar server conf/memory.yml
 ```
 
 Next go to the browser of your choice and access the Cyclone UI on `http://localhost:8080/`
@@ -42,7 +42,7 @@ The Cyclone is already available in the docker hub for your convenience.
 Pull the latest image from the registry and run it using docker-compose.
 
 ```bash
-docker pull cempaka/cyclone:0.2 && docker run -it -p 8080:8000 --network docker_default cempaka/cyclone:0.2
+docker pull cempaka/cyclone:0.3 && docker run -it -p 8080:8000 --network docker_default cempaka/cyclone:0.3
 ```
 
 #### Building docker image
