@@ -25,7 +25,7 @@ Add `apache-httpclient` to your pom.
 </dependency>
 ```
 
-#### Test clasess
+#### Test classes
 
 We can start writing our tests now. Cyclone is pretty similar to any test framework. Multiple tests can be grouped
 into test classes. All of your test classes should be named to match following regex pattern: `.*[Tt]est.*`.

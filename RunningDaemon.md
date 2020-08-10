@@ -20,7 +20,7 @@ git clone https://github.com/Qnzvna/Cempaka.git && git checkout 0.3 && mvn clean
 To start the deamon run the uber jar produced in `target/` directory.
 
 ```bash
-java -jar target/cyclone-examples-0.3.jar server conf/memory.yml
+java -jar target/cyclone-examples-0.3.jar server conf/local.yml
 ```
 
 Next go to the browser of your choice and access the Cyclone UI on `http://localhost:8080/`

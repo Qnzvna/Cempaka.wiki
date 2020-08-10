@@ -37,6 +37,6 @@ From there you can see the status of the test run, abort it or see some details.
  
 [[images/wiki5.png]]
 
-On the details page you can view the test execution status, it's parameters and also reported test execution metrics.
+On the details page you can view the test execution status, it's parameters and reported test execution metrics.
 
 [[images/wiki6.png]]
