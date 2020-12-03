@@ -12,6 +12,7 @@ installed on multiple nodes.
 * [Writing tests](https://github.com/Qnzvna/Cempaka/wiki/WritingTests)
 * [Running daemon](https://github.com/Qnzvna/Cempaka/wiki/RunningDaemon)
 * [Starting tests](https://github.com/Qnzvna/Cempaka/wiki/StartingTests)
+* [Logging](https://github.com/Qnzvna/Cempaka/wiki/Logging)
 
 ## API Documentation
 * [OpenAPI](https://qnzvna.github.io/Cempaka/openapi.yml)

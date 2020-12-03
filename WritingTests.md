@@ -8,7 +8,7 @@ To start developing tests with maven create a project and add `cyclone-cli` as a
 <dependency>
     <groupId>org.cempaka.cyclone</groupId>
     <artifactId>cyclone-cli</artifactId>
-    <version>0.3</version>
+    <version>0.4</version>
 </dependency>
 ```
 
