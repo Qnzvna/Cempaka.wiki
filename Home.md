@@ -17,3 +17,6 @@ installed on multiple nodes.
 ## API Documentation
 * [OpenAPI](https://qnzvna.github.io/Cempaka/openapi.yml)
 * [Redoc OpenAPI](https://qnzvna.github.io/Cempaka/redoc-static.html)
+
+## Architecture
+* [Architecture](https://github.com/Qnzvna/Cempaka/wiki/Architecture)
